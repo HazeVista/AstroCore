@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "loader": "gtceu:machine",
-  "machine": "astrogreg:industrial_large_composter",
+  "machine": "astrogreg:large_industrial_composter",
   "texture_overrides": {
     "all": "gtceu:block/casings/solid/machine_casing_inert_ptfe"
   },

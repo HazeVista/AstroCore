@@ -39,7 +39,6 @@ import com.astro.core.common.machine.multiblock.kinetic.KineticMinerMachine;
 import com.astro.core.common.machine.multiblock.primitive.CharcoalKilnMachine;
 import com.astro.core.common.machine.multiblock.primitive.CokeOvenMachine;
 import com.astro.core.common.machine.multiblock.primitive.PrimitiveComposterMachine;
-import com.astro.core.common.machine.multiblock.primitive.PrimitiveFermentationVatMachine;
 import com.astro.core.common.machine.multiblock.steam.SteamBlastFurnace;
 import com.astro.core.common.machine.multiblock.steam.SteamGrinder;
 import com.astro.core.common.machine.multiblock.steam.SteamMinerMachine;
@@ -167,47 +166,47 @@ public class AGEMultiMachines {
                     .aisle("XXX", "X@X", " X ")
                     .where("@", controller(blocks(definition.get())))
                     .where("X", blocks(CASING_PRIMITIVE_BRICKS.get()).setMinGlobalLimited(10)
-                            .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(2))
-                            .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2)))
+                            .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(2).setPreviewCount(0))
+                            .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2).setPreviewCount(0)))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_primitive_bricks"),
                     AstroCore.id("block/multiblock/charcoal_kiln"))
             .register();
 
-    public static final MultiblockMachineDefinition PRIMITIVE_FERMENTATION_VAT = REGISTRATE
-            .multiblock("primitive_fermentation_vat", PrimitiveFermentationVatMachine::new)
-            .recipeType(AstroRecipeTypes.PRIMITIVE_FERMENTATION_VAT)
-            .rotationState(RotationState.ALL)
-            .appearanceBlock(CASING_PUMP_DECK)
-            .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle("PPP", "WWW", "WWW", " F ")
-                    .aisle("PPP", "W W", "W W", "FXF")
-                    .aisle("P@P", "WWW", "WWW", " F ")
-                    .where(' ', any())
-                    .where('@', controller(blocks(definition.get())))
-                    .where('P', blocks(CASING_PUMP_DECK.get()).setMinGlobalLimited(1)
-                            .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2))
-                            .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(2))
-                            .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2))
-                            .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(2)))
-                    .where('W', blocks(CASING_WOOD_WALL.get()))
-                    .where('F', frames(GTMaterials.TreatedWood))
-                    .where('X', blocks(TREATED_WOOD_PLANK.get()))
-                    .build())
-            .model(createSidedWorkableCasingMachineModel(GTCEu.id("block/casings/pump_deck"),
-                    AstroCore.id("block/multiblock/fermentation_vat"))
-            // .andThen(builder -> {
-            // builder.replaceForAllStates((state, models) -> {
-            // for (int i = 0; i < models.length; i++) {
-            // models[i] = ConfiguredModel.builder()
-            // .modelFile(models[i].model).uvLock(true)
-            // .buildLast();
-            // }
-            // return models;
-            // });
-            // })
-            )
-            .register();
+    // public static final MultiblockMachineDefinition PRIMITIVE_FERMENTATION_VAT = REGISTRATE
+    // .multiblock("primitive_fermentation_vat", PrimitiveFermentationVatMachine::new)
+    // .recipeType(AstroRecipeTypes.PRIMITIVE_FERMENTATION_VAT)
+    // .rotationState(RotationState.ALL)
+    // .appearanceBlock(CASING_PUMP_DECK)
+    // .pattern(definition -> FactoryBlockPattern.start()
+    // .aisle("PPP", "WWW", "WWW", " F ")
+    // .aisle("PPP", "W W", "W W", "FXF")
+    // .aisle("P@P", "WWW", "WWW", " F ")
+    // .where(' ', any())
+    // .where('@', controller(blocks(definition.get())))
+    // .where('P', blocks(CASING_PUMP_DECK.get()).setMinGlobalLimited(1)
+    // .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2))
+    // .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(2))
+    // .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2))
+    // .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(2)))
+    // .where('W', blocks(CASING_WOOD_WALL.get()))
+    // .where('F', frames(GTMaterials.TreatedWood))
+    // .where('X', blocks(TREATED_WOOD_PLANK.get()))
+    // .build())
+    // .model(createSidedWorkableCasingMachineModel(GTCEu.id("block/casings/pump_deck"),
+    // AstroCore.id("block/multiblock/fermentation_vat"))
+    // // .andThen(builder -> {
+    // // builder.replaceForAllStates((state, models) -> {
+    // // for (int i = 0; i < models.length; i++) {
+    // // models[i] = ConfiguredModel.builder()
+    // // .modelFile(models[i].model).uvLock(true)
+    // // .buildLast();
+    // // }
+    // // return models;
+    // // });
+    // // })
+    // )
+    // .register();
 
     // Steam Machines
     public static final MultiblockMachineDefinition STEAM_BLAST_FURNACE = REGISTRATE
@@ -736,7 +735,7 @@ public class AGEMultiMachines {
 
     // Industrial Processing Machines
     public static final MultiblockMachineDefinition INDUSTRIAL_COMPOSTER = REGISTRATE
-            .multiblock("industrial_large_composter", WorkableElectricMultiblockMachine::new)
+            .multiblock("large_industrial_composter", WorkableElectricMultiblockMachine::new)
             .rotationState(RotationState.ALL)
             .recipeModifiers(BATCH_MODE, OC_NON_PERFECT_SUBTICK)
             .recipeType(INDUSTRIAL_COMPOSTER_RECIPES)
@@ -1812,9 +1811,9 @@ public class AGEMultiMachines {
                     .where('@', controller(blocks(definition.get())))
                     .where('X', blocks(CASING_CORROSION_PROOF.get()).setMinGlobalLimited(45)
                             .or(abilities(INPUT_ENERGY).setExactLimit(1))
-                            .or(abilities(IMPORT_ITEMS))
-                            .or(abilities(IMPORT_FLUIDS))
-                            .or(abilities(EXPORT_FLUIDS))
+                            .or(abilities(IMPORT_ITEMS).setPreviewCount(1))
+                            .or(abilities(EXPORT_ITEMS).setPreviewCount(1))
+                            .or(abilities(IMPORT_FLUIDS).setPreviewCount(1))
                             .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
                             .or(abilities(MAINTENANCE).setExactLimit(1)))
                     .where('P', blocks(CASING_TUNGSTENSTEEL_PIPE.get()))
