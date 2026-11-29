@@ -16,6 +16,7 @@ public class AstroLangHandler {
         provider.add("gtceu.industrial_composter", "Industrial Composting");
         provider.add("gtceu.primitive_fermentation_vat", "Primitive Fermtation Vat");
         provider.add("gtceu.fermentation_vat", "Large Fermtation Vat");
+        provider.add("gtceu.charcoal_kiln", "Charcoal Kiln");
 
         // multiblock tooltips
         provider.add("astrogreg.machine.recipe_progress.tooltip", "Progress: %1$ss / %2$ss (%3$s%%)");
