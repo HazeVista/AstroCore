@@ -5,13 +5,7 @@ import com.gregtechceu.gtceu.api.gui.GuiTextures;
 import com.gregtechceu.gtceu.api.gui.UITemplate;
 import com.gregtechceu.gtceu.api.gui.widget.SlotWidget;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
-import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IUIMachine;
-import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
-import com.gregtechceu.gtceu.api.recipe.GTRecipe;
-import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
-import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
-import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.common.machine.multiblock.primitive.PrimitiveWorkableMachine;
 import com.gregtechceu.gtceu.config.ConfigHolder;
 
@@ -28,9 +22,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 
-import org.jetbrains.annotations.NotNull;
-
-import javax.annotation.Nonnull;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 @SuppressWarnings("all")
@@ -38,46 +29,8 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @MethodsReturnNonnullByDefault
 public class CharcoalKilnMachine extends PrimitiveWorkableMachine implements IUIMachine {
 
-    private static final int MAX_PARALLELS = 8;
-
-    private static final int BASE_DURATION_TICKS = 120;
-
-    private static final int DURATION_PER_PARALLEL_TICKS = 40;
-
     public CharcoalKilnMachine(IMachineBlockEntity holder, Object... args) {
         super(holder, args);
-    }
-
-    @Override
-    protected @NotNull RecipeLogic createRecipeLogic(Object... args) {
-        return new RecipeLogic(this);
-    }
-
-    public int getMaxParallels() {
-        return MAX_PARALLELS;
-    }
-
-    @Nonnull
-    public static ModifierFunction recipeModifier(MetaMachine machine, @Nonnull GTRecipe recipe) {
-        if (machine instanceof CharcoalKilnMachine kiln) {
-            int maxParallel = kiln.getMaxParallels();
-            int actualParallel = ParallelLogic.getParallelAmount(machine, recipe, maxParallel);
-
-            if (actualParallel <= 1) {
-                return ModifierFunction.IDENTITY;
-            }
-
-            double durationMultiplier = 1.0 +
-                    (double) (actualParallel - 1) * DURATION_PER_PARALLEL_TICKS / BASE_DURATION_TICKS;
-
-            return ModifierFunction.builder()
-                    .inputModifier(ContentModifier.multiplier(actualParallel))
-                    .outputModifier(ContentModifier.multiplier(actualParallel))
-                    .durationMultiplier(durationMultiplier)
-                    .parallels(actualParallel)
-                    .build();
-        }
-        return ModifierFunction.IDENTITY;
     }
 
     @Override
