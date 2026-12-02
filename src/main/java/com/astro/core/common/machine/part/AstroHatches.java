@@ -185,5 +185,18 @@ public class AstroHatches {
                     .register(),
             UHV);
 
+    public static final MachineDefinition ROUNDS_HATCH = REGISTRATE
+            .machine("rounds_hatch", RoundsHatch::new)
+            .langValue("§7Rounds Access Hatch")
+            .tier(LV)
+            .rotationState(RotationState.ALL)
+            .abilities(AstroPartAbility.ROUNDS_INPUT)
+            .modelProperty(IS_FORMED, false)
+            .tooltips(Component.translatable("astrogreg.machine.rounds_hatch.tooltip.0"),
+                    Component.translatable("astrogreg.machine.rounds_hatch.tooltip.1"),
+                    Component.translatable("gtceu.part_sharing.disabled"))
+            .overlayTieredHullModel(AstroCore.id("block/machine/part/rounds_hatch"))
+            .register();
+
     public static void init() {}
 }

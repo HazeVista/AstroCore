@@ -1,0 +1,110 @@
+{
+  "parent": "minecraft:block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtceu:boiler_multi_parts",
+      "casing_block": {
+        "Name": "gtceu:high_temperature_smelting_casing"
+      },
+      "firebox_active": {
+        "Name": "gtceu:tungstensteel_firebox_casing",
+        "Properties": {
+          "active": "true"
+        }
+      },
+      "firebox_idle": {
+        "Name": "gtceu:tungstensteel_firebox_casing",
+        "Properties": {
+          "active": "false"
+        }
+      }
+    }
+  ],
+  "loader": "gtceu:machine",
+  "machine": "astrogreg:aggregate_processing_plant",
+  "texture_overrides": {
+    "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing"
+  },
+  "variants": {
+    "is_formed=false,recipe_logic_status=idle": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
+          "overlay_front": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front",
+          "overlay_front_emissive": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_emissive"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=suspend": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
+          "overlay_front": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_paused",
+          "overlay_front_emissive": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_paused_emissive"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=waiting": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
+          "overlay_front": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_active",
+          "overlay_front_emissive": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_active_emissive"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=working": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
+          "overlay_front": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_active",
+          "overlay_front_emissive": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_active_emissive"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=idle": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
+          "overlay_front": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front",
+          "overlay_front_emissive": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_emissive"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=suspend": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
+          "overlay_front": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_paused",
+          "overlay_front_emissive": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_paused_emissive"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=waiting": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
+          "overlay_front": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_active",
+          "overlay_front_emissive": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_active_emissive"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=working": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/gcym/high_temperature_smelting_casing",
+          "overlay_front": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_active",
+          "overlay_front_emissive": "astrogreg:block/multiblock/faraday_electromagnetic_generator/overlay_front_active_emissive"
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package com.astro.core.common.machine.multiblock;
 
+import com.astro.core.common.machine.multiblock.electric.AggregateProcessingMachine;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
@@ -176,7 +177,7 @@ public class AGEMultiMachines {
 
     public static final MultiblockMachineDefinition PRIMITIVE_FERMENTATION_VAT = REGISTRATE
             .multiblock("primitive_fermentation_vat", PrimitiveFermentationVatMachine::new)
-            .recipeType(AstroRecipeTypes.PRIMITIVE_FERMENTATION_VAT)
+            .recipeType(AstroRecipeTypes.PRIMITIVE_FERMENTATION_VAT_RECIPES)
             .rotationState(RotationState.ALL)
             .appearanceBlock(CASING_PUMP_DECK)
             .pattern(definition -> FactoryBlockPattern.start()
@@ -541,7 +542,7 @@ public class AGEMultiMachines {
             .multiblock("kinetic_concrete_plant", KineticParallelMultiblockMachine::new)
             .langValue("Kinetic Concrete Plant")
             .rotationState(RotationState.ALL)
-            .recipeType(AstroRecipeTypes.CONCRETE_PLANT)
+            .recipeType(AstroRecipeTypes.CONCRETE_PLANT_RECIPES)
             .appearanceBlock(MACHINE_CASING_KINETIC)
             .recipeModifier(KineticParallelMultiblockMachine::recipeModifier, true)
             .pattern(definition -> FactoryBlockPattern.start()
@@ -704,7 +705,7 @@ public class AGEMultiMachines {
             .multiblock("concrete_plant", WorkableElectricMultiblockMachine::new)
             .langValue("Concrete Plant")
             .rotationState(RotationState.ALL)
-            .recipeType(AstroRecipeTypes.CONCRETE_PLANT)
+            .recipeType(AstroRecipeTypes.CONCRETE_PLANT_RECIPES)
             .appearanceBlock(CASING_STEEL_SOLID)
             .recipeModifiers(OC_NON_PERFECT_SUBTICK, PARALLEL_HATCH, BATCH_MODE)
             .pattern(definition -> FactoryBlockPattern.start()
@@ -732,6 +733,67 @@ public class AGEMultiMachines {
             .tooltips(Component.translatable("gtceu.multiblock.parallelizable.tooltip"))
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                     AstroCore.id("block/multiblock/concrete_mixer"))
+            .register();
+
+    public static final MultiblockMachineDefinition AGGREGATE_PROCESSING_MILL = REGISTRATE
+            .multiblock("aggregate_processing_mill", AggregateProcessingMachine::new)
+            .langValue("Aggregate Processing Mill")
+            .rotationState(RotationState.ALL)
+            .recipeModifiers(BATCH_MODE, OC_NON_PERFECT_SUBTICK)
+            .recipeType(AGGREGATE_PROCESSING_RECIPES)
+            .appearanceBlock(CASING_INVAR_HEATPROOF)
+            .tooltips(Component.translatable("astrogreg.machine.aggregate_mill.tooltip"),
+                    Component.translatable("astrogreg.machine.aggregate_rounds.tooltip"))
+            .pattern(definition -> FactoryBlockPattern.start()
+                    .aisle(" FFF      ", " III      ", " SSS      ", "  I       ", "          ", "          ", "          ")
+                    .aisle("FIIISSSSSS", "I   XHHHHX", "S P SSSSSS", " III      ", " SSS      ", "  X       ", "  X       ")
+                    .aisle("FIIISSSSSS", "I P GGGGGO", "SPPPSAAAAS", "II II     ", " S S      ", " X X      ", " X X      ")
+                    .aisle("FIIISSSSSS", "I   RHHHHX", "S P SSSSSS", " III      ", " SSS      ", "  X       ", "  X       ")
+                    .aisle(" FFF      ", " I@I      ", " SSS      ", "  I       ", "          ", "          ", "          ")
+                    .where("@", controller(blocks(definition.get())))
+                    .where("F", blocks(FIREBOX_STEEL.get()))
+                    .where("I", blocks(CASING_INVAR_HEATPROOF.get()).setMinGlobalLimited(16)
+                            .or(abilities(IMPORT_FLUIDS).setPreviewCount(1).setMaxGlobalLimited(2))
+                            .or(abilities(IMPORT_ITEMS).setPreviewCount(1).setMaxGlobalLimited(2))
+                            .or(abilities(INPUT_ENERGY).setPreviewCount(1).setMinGlobalLimited(1).setMaxGlobalLimited(2)))
+                    .where("X", blocks(CASING_INVAR_HEATPROOF.get()))
+                    .where("H", blocks(CASING_TEMPERED_GLASS.get()))
+                    .where("O", abilities(EXPORT_ITEMS))
+                    .where("G", blocks(CASING_STEEL_GEARBOX.get()))
+                    .where("R", abilities(AstroPartAbility.ROUNDS_INPUT))
+                    .where("A", blocks(CASING_GRATE.get()))
+                    .where("S", blocks(CASING_STEEL_SOLID.get()))
+                    .where("P", blocks(CASING_STEEL_PIPE.get()))
+                    .where(" ", any())
+                    .build())
+            .shapeInfos(definition -> List.of(MultiblockShapeInfo.builder()
+                    .aisle("      FFF ", "      I@I ", "      SSS ", "       I  ", "          ", "          ", "          ")
+                    .aisle("SSSSSSIIIF", "XHHHHR   I", "SSSSSS P S", "      III ", "      SSS ", "       X  ", "       X  ")
+                    .aisle("SSSSSSIIIF", "OGGGGG P I", "SAAAASPPPS", "     II II", "      S S ", "      X X ", "      X X ")
+                    .aisle("SSSSSSIIIF", "XHHHHX   I", "SSSSSS P S", "      III ", "      SSS ", "       X  ", "       X  ")
+                    .aisle("      FFF ", "      ELB ", "      SSS ", "       I  ", "          ", "          ", "          ")
+                    .where('@', definition, Direction.NORTH)
+                    .where('O', GTMachines.ITEM_EXPORT_BUS[GTValues.LV], Direction.WEST)
+                    .where('R', ROUNDS_HATCH, Direction.NORTH)
+                    .where('B', GTMachines.ITEM_IMPORT_BUS[GTValues.LV], Direction.SOUTH)
+                    .where('L', GTMachines.FLUID_IMPORT_HATCH[GTValues.LV], Direction.SOUTH)
+                    .where('E', GTMachines.ENERGY_INPUT_HATCH[GTValues.LV], Direction.SOUTH)
+                    .where('F', FIREBOX_STEEL.get())
+                    .where('I', CASING_INVAR_HEATPROOF.get())
+                    .where('X', CASING_INVAR_HEATPROOF.get())
+                    .where('H', CASING_TEMPERED_GLASS.get())
+                    .where('G', CASING_STEEL_GEARBOX.get())
+                    .where('A', CASING_GRATE.get())
+                    .where('S', CASING_STEEL_SOLID.get())
+                    .where('P', CASING_STEEL_PIPE.get())
+                    .where(' ', Blocks.AIR.defaultBlockState())
+                    .build()))
+            .model(createWorkableCasingMachineModel(
+                    GTCEu.id("block/casings/solid/machine_casing_heatproof"),
+                    AstroCore.id("block/multiblock/faraday_electromagnetic_generator"))
+                    .andThen(b -> b.addDynamicRenderer(
+                            () -> new BoilerMultiPartRender(
+                                    BoilerFireboxType.STEEL_FIREBOX, CASING_INVAR_HEATPROOF))))
             .register();
 
     // Industrial Processing Machines
@@ -1686,7 +1748,7 @@ public class AGEMultiMachines {
             .multiblock("inscription_matrix", WorkableElectricMultiblockMachine::new)
             .langValue("ME Inscription Matrix")
             .rotationState(RotationState.NON_Y_AXIS)
-            .recipeType(AstroRecipeTypes.INSCRIPTION)
+            .recipeType(AstroRecipeTypes.INSCRIPTION_RECIPES)
             .recipeModifiers(OC_PERFECT_SUBTICK, BATCH_MODE)
             .appearanceBlock(FUTURA_COMPUTER_CASING)
             .hasBER(true)
@@ -1796,7 +1858,7 @@ public class AGEMultiMachines {
             .multiblock("large_provisioning_complex", WorkableElectricMultiblockMachine::new)
             .rotationState(RotationState.ALL)
             .langValue("Large Provisioning Unit")
-            .recipeTypes(CULINARY_FABRICATOR, BEVERAGE_PROCESSOR)
+            .recipeTypes(CULINARY_FABRICATOR_RECIPES, BEVERAGE_PROCESSOR_RECIPES)
             .recipeModifiers(BATCH_MODE, PARALLEL_HATCH)
             .tooltips(Component.translatable("gtceu.multiblock.parallelizable.tooltip"))
             .tooltips(Component.translatable("gtceu.machine.available_recipe_map_2.tooltip",
@@ -1823,6 +1885,73 @@ public class AGEMultiMachines {
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/gcym/corrosion_proof_casing"),
                     GTCEu.id("block/multiblock/multiblock_workable"))
+            .register();
+
+    public static final MultiblockMachineDefinition AGGREGATE_PROCESSING_PLANT = REGISTRATE
+            .multiblock("aggregate_processing_plant", AggregateProcessingMachine::new)
+            .langValue("Aggregate Processing Plant")
+            .rotationState(RotationState.ALL)
+            .recipeModifiers(BATCH_MODE, PARALLEL_HATCH, OC_NON_PERFECT_SUBTICK)
+            .recipeType(AGGREGATE_PROCESSING_RECIPES)
+            .appearanceBlock(CASING_HIGH_TEMPERATURE_SMELTING)
+            .tooltips(Component.translatable("astrogreg.machine.aggregate_plant.tooltip"),
+                    Component.translatable("astrogreg.machine.aggregate_rounds.tooltip"),
+                    Component.translatable("gtceu.multiblock.parallelizable.tooltip"))
+            .pattern(definition -> FactoryBlockPattern.start()
+                    .aisle("  FFF        ", "  III        ", "  III        ", "  III        ", "   I         ", "             ", "             ", "             ", "             ", "             ")
+                    .aisle(" FSSSF       ", " S   S       ", " I P I       ", " S   S       ", "  III        ", "  III        ", "   I         ", "             ", "             ", "             ")
+                    .aisle("FSSSSSF     A", "S     SSSSSSS", "I  P  IXHHHXX", "S     SSSSSSS", " II II       ", " II II       ", "  III        ", "  ISI        ", "   S         ", "   S         ")
+                    .aisle("FSSSSSF      ", "S  P  SSHHHSS", "IPPPPPGGGGGGO", "S  P  SSHHHSS", "SI   IS      ", " I   I       ", " II II       ", "  S S        ", "  S S        ", "  S S        ")
+                    .aisle("FSSSSSF     A", "S     SSSSSSS", "I  P  RXHHHXX", "S     SSSSSSS", " II II       ", " II II       ", "  III        ", "  ISI        ", "   S         ", "   S         ")
+                    .aisle(" FSSSF       ", " S   S       ", " I P I       ", " S   S       ", "  III        ", "  III        ", "   I         ", "             ", "             ", "             ")
+                    .aisle("  FFF        ", "  I@I        ", "  III        ", "  III        ", "   I         ", "             ", "             ", "             ", "             ", "             ")
+                    .where("@", controller(blocks(definition.get())))
+                    .where("F", blocks(FIREBOX_TUNGSTENSTEEL.get()))
+                    .where("I", blocks(CASING_HIGH_TEMPERATURE_SMELTING.get()).setMinGlobalLimited(16)
+                            .or(abilities(IMPORT_FLUIDS).setPreviewCount(1).setMaxGlobalLimited(2))
+                            .or(abilities(IMPORT_ITEMS).setPreviewCount(1).setMaxGlobalLimited(2))
+                            .or(abilities(INPUT_ENERGY).setPreviewCount(1).setMinGlobalLimited(1).setMaxGlobalLimited(2))
+                            .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1).setPreviewCount(1)))
+                    .where("X", blocks(CASING_HIGH_TEMPERATURE_SMELTING.get()))
+                    .where("H", blocks(CASING_LAMINATED_GLASS.get()))
+                    .where("O", abilities(EXPORT_ITEMS))
+                    .where("S", blocks(CASING_TUNGSTENSTEEL_ROBUST.get()))
+                    .where("P", blocks(CASING_TUNGSTENSTEEL_PIPE.get()))
+                    .where("G", blocks(CASING_TUNGSTENSTEEL_GEARBOX.get()))
+                    .where("R", abilities(AstroPartAbility.ROUNDS_INPUT))
+                    .where("A", frames(GTMaterials.TungstenSteel))
+                    .where(" ", any())
+                    .build())
+            .shapeInfos(definition -> List.of(MultiblockShapeInfo.builder()
+                    .aisle("        FFF  ", "        I@I  ", "        III  ", "        III  ", "         I   ", "             ", "             ", "             ", "             ", "             ")
+                    .aisle("       FSSSF ", "       S   S ", "       I P I ", "       S   S ", "        III  ", "        III  ", "         I   ", "             ", "             ", "             ")
+                    .aisle("A     FSSSSSF", "SSSSSSS     S", "XXHHHXR  P  I", "SSSSSSS     S", "       II II ", "       II II ", "        III  ", "        ISI  ", "         S   ", "         S   ")
+                    .aisle("      FSSSSSF", "SSHHHSS  P  S", "OGGGGGGPPPPPI", "SSHHHSS  P  S", "      SI   IS", "       I   I ", "       II II ", "        S S  ", "        S S  ", "        S S  ")
+                    .aisle("A     FSSSSSF", "SSSSSSS     S", "XXHHHXI  P  I", "SSSSSSS     S", "       II II ", "       II II ", "        III  ", "        ISI  ", "         S   ", "         S   ")
+                    .aisle("       FSSSF ", "       S   S ", "       I P I ", "       S   S ", "        III  ", "        III  ", "         I   ", "             ", "             ", "             ")
+                    .aisle("        FFF  ", "        ELB  ", "        III  ", "        III  ", "         I   ", "             ", "             ", "             ", "             ", "             ")
+                    .where('@', definition, Direction.NORTH)
+                    .where('O', GTMachines.ITEM_EXPORT_BUS[GTValues.LV], Direction.WEST)
+                    .where('R', ROUNDS_HATCH, Direction.NORTH)
+                    .where('B', GTMachines.ITEM_IMPORT_BUS[GTValues.LV], Direction.SOUTH)
+                    .where('L', GTMachines.FLUID_IMPORT_HATCH[GTValues.LV], Direction.SOUTH)
+                    .where('E', GTMachines.ENERGY_INPUT_HATCH[GTValues.LV], Direction.SOUTH)
+                    .where('F', FIREBOX_TUNGSTENSTEEL.get())
+                    .where('I', CASING_HIGH_TEMPERATURE_SMELTING.get())
+                    .where('X', CASING_HIGH_TEMPERATURE_SMELTING.get())
+                    .where('H', CASING_LAMINATED_GLASS.get())
+                    .where('S', CASING_TUNGSTENSTEEL_ROBUST.get())
+                    .where('P', CASING_TUNGSTENSTEEL_PIPE.get())
+                    .where('G', CASING_TUNGSTENSTEEL_GEARBOX.get())
+                    .where('A', GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.frameGt, GTMaterials.TungstenSteel).get())
+                    .where(' ', Blocks.AIR.defaultBlockState())
+                    .build()))
+            .model(createWorkableCasingMachineModel(
+                    GTCEu.id("block/casings/gcym/high_temperature_smelting_casing"),
+                    AstroCore.id("block/multiblock/faraday_electromagnetic_generator"))
+                    .andThen(b -> b.addDynamicRenderer(
+                            () -> new BoilerMultiPartRender(
+                                    BoilerFireboxType.TUNGSTENSTEEL_FIREBOX, CASING_HIGH_TEMPERATURE_SMELTING))))
             .register();
 
     public static final MultiblockMachineDefinition FLUID_DRILLING_RIG_IV = REGISTRATE

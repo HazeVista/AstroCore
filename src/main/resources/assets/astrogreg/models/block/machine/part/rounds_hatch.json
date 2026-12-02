@@ -1,0 +1,6 @@
+{
+  "parent": "gtceu:block/overlay/front",
+  "textures": {
+    "overlay": "astrogreg:block/machines/hatches/rounds_hatch/overlay_front"
+  }
+}

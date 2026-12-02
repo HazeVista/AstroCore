@@ -137,7 +137,6 @@ public class AstroRecipes {
         AstroRecipeTypes.STEAM_BLAST_FURNACE_RECIPES.recipeBuilder(id)
                 .inputItems(in)
                 .outputItems(out)
-                // Duration is in ticks, i.e. 20t = 1s
                 .duration(seconds * 20)
                 // With conversionRate = 1:2, i.e. EUt = 3 results in 6 mB/t steam usage per parallel recipe
                 .EUt(3)

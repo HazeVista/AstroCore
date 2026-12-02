@@ -17,6 +17,7 @@ public class AstroLangHandler {
         provider.add("gtceu.primitive_fermentation_vat", "Primitive Fermtation Vat");
         provider.add("gtceu.fermentation_vat", "Large Fermtation Vat");
         provider.add("gtceu.charcoal_kiln", "Charcoal Kiln");
+        provider.add("gtceu.aggregate_processing", "Aggregate Processing");
 
         // multiblock tooltips
         provider.add("astrogreg.machine.recipe_progress.tooltip", "Progress: %1$ss / %2$ss (%3$s%%)");
@@ -159,7 +160,7 @@ public class AstroLangHandler {
         provider.add("astrogreg.machine.large_primitive_composter.tooltip",
                 "§o§7A more efficient way to get bone meal.");
         provider.add("astrogreg.machine.large_industrial_composter.tooltip",
-                "§o§7Here for all of your large-scale composting needs.");
+                "Bulk Organic Waste Decomposition");
 
         // custom hatch tooltips
         provider.add("astrogreg.machine.muffler_hatch.efficiency_bonus",
@@ -173,7 +174,7 @@ public class AstroLangHandler {
         provider.add("astrogreg.machine.cwu_input_hatch.tooltip", "Accepts CWU from adjacent Research Computers");
 
         provider.add("astrogreg.machine.expanded_me_pattern_buffer.tooltip.0",
-                "§fAllows expanded direct §6AE2 pattern storage §ffor GregTech Multiblocks.");
+                "§fAllows expanded direct §6AE2 Pattern Storage §ffor GregTech Multiblocks.");
         provider.add("astrogreg.machine.expanded_me_pattern_buffer.tooltip.1",
                 "§fLink §6Expanded Pattern Buffer Proxies §fwith a §bdatastick §fto link machines together!");
         provider.add("astrogreg.machine.expanded_me_pattern_buffer_proxy.tooltip.0",
@@ -200,6 +201,22 @@ public class AstroLangHandler {
 
         provider.add("astrogreg.machine.oxygenated_maintenance_hatch.tooltip",
                 "For automatically maintaining multiblocks while providing an oxygenated environment!");
+
+        provider.add("astrogreg.machine.aggregate_mill.tooltip", "Bulk Mineral Sorting");
+        provider.add("astrogreg.machine.aggregate_plant.tooltip", "Industrial-Scale Mineral Comminuting");
+        provider.add("astrogreg.machine.aggregate_rounds.tooltip", "§7Utilizes metal rounds from a §r§fRounds Access Hatch§r§7 to refine bulk aggregate into its mineral components");
+        provider.add("astrogreg.machine.rounds_hatch.tooltip.0", "Houses the rounds utilized by Aggregate Processing");
+        provider.add("astrogreg.machine.rounds_hatch.tooltip.1", "Requires at least 16 Rounds of the same material");
+        provider.add("astrogreg.rounds_hatch.help.header", "§eMetal Round Fatigue Chances:");
+        provider.add("astrogreg.rounds_hatch.help.entry", "%s: %s");
+        provider.add("astrogreg.rounds_hatch.help.rule.0", "§8Needs at least 16 rounds of the same material to fulfill the recipe requirements.");
+        provider.add("astrogreg.rounds_hatch.help.rule.1", "§8Higher tiers of materials have a lower chance to get worn down and will need replaced less often.");
+        provider.add("astrogreg.rounds_hatch.fail", "§7Insufficient Rounds in Rounds Access Hatch§r");
+        provider.add("astrogreg.recipe_condition.rounds.requires", "Insufficient Rounds in Rounds Access Hatch");
+        provider.add("astrogreg.machine.rounds_status.missing", "§5Metal Rounds:§r Insufficient rounds");
+        provider.add("astrogreg.machine.rounds_status.unsupported", "§5Metal Rounds:§r %s cannot be used as Rounds");
+        provider.add("astrogreg.machine.rounds_status.active", "§5Metal Rounds:§r %s - %s%% Fatigue");
+        provider.add("config.jade.plugin_astrogreg.rounds_info", "Aggregate Processing Rounds Info");
 
         // cwu generator tooltips
         provider.add("astrogreg.machine.cwu_generator.tooltip.0", "§7Generates Computational Work Units");

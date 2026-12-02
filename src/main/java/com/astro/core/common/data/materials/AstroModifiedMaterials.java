@@ -39,7 +39,7 @@ public class AstroModifiedMaterials {
             { "siao", new MaterialFlag[] { GENERATE_FINE_WIRE } },
             { "rpp", new MaterialFlag[] { GENERATE_FRAME, GENERATE_GEAR } },
             { "rose_gold", new MaterialFlag[] { GENERATE_FRAME, DISABLE_ALLOY_PROPERTY } },
-            { "cobalt_brass", new MaterialFlag[] { GENERATE_FRAME } },
+            { "cobalt_brass", new MaterialFlag[] { GENERATE_FRAME, GENERATE_ROUND } },
             { "red_steel", new MaterialFlag[] { GENERATE_FRAME } },
             { "vanadium_steel", new MaterialFlag[] { GENERATE_FRAME, DISABLE_ALLOY_PROPERTY } },
             { "bismuth_bronze", new MaterialFlag[] { GENERATE_FRAME, DISABLE_ALLOY_PROPERTY } },
