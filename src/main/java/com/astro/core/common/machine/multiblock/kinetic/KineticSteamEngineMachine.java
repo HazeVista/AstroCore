@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank;
 import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
 import com.gregtechceu.gtceu.api.transfer.fluid.IFluidHandlerModifiable;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.config.ConfigHolder;
 
 import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
@@ -31,6 +32,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.fluids.FluidStack;
 
+import com.astro.core.common.data.machine.MachineSoundHelper;
 import com.astro.core.common.machine.part.KineticOutputHatch;
 import lombok.Getter;
 
@@ -54,6 +56,8 @@ public class KineticSteamEngineMachine extends WorkableMultiblockMachine impleme
     public static final int MAX_LAYERS = 16;
     public static final int MIN_LAYERS = 1;
 
+    private final MachineSoundHelper soundHelper = new MachineSoundHelper(GTSoundEntries.TURBINE);
+
     @Getter
     @Persisted
     private int layerCount = 0;
@@ -73,8 +77,13 @@ public class KineticSteamEngineMachine extends WorkableMultiblockMachine impleme
         return MANAGED_FIELD_HOLDER;
     }
 
-    // ======== Structure ========
+    @Override
+    public void clientTick() {
+        super.clientTick();
+        soundHelper.update(this);
+    }
 
+    // Structure
     @Override
     public void onStructureFormed() {
         super.onStructureFormed();
@@ -166,8 +175,7 @@ public class KineticSteamEngineMachine extends WorkableMultiblockMachine impleme
         }
     }
 
-    // ======== Kinetic Output ========
-
+    // Kinetic Output
     public float calculateTotalSU() {
         return (bronzeLayerCount * KineticOutputHatch.SU_PER_LAYER) +
                 (steelLayerCount * KineticOutputHatch.SU_PER_LAYER * 1.5f);
@@ -195,8 +203,7 @@ public class KineticSteamEngineMachine extends WorkableMultiblockMachine impleme
                 .toList();
     }
 
-    // ======== GUI ========
-
+    // GUI
     @Override
     public IGuiTexture getScreenTexture() {
         return GuiTextures.DISPLAY_STEAM.get(ConfigHolder.INSTANCE.machines.steelSteamMultiblocks);

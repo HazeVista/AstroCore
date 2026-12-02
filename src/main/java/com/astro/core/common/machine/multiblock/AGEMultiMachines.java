@@ -1,6 +1,5 @@
 package com.astro.core.common.machine.multiblock;
 
-import com.astro.core.common.machine.multiblock.electric.AggregateProcessingMachine;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
@@ -30,6 +29,7 @@ import com.astro.core.AstroCore;
 import com.astro.core.client.AstroMachineModels;
 import com.astro.core.client.renderer.machine.AEMultiPartRender;
 import com.astro.core.common.data.recipe.AstroRecipeTypes;
+import com.astro.core.common.machine.multiblock.electric.AggregateProcessingMachine;
 import com.astro.core.common.machine.multiblock.electric.FluidDrillMachine;
 import com.astro.core.common.machine.multiblock.electric.LargeMinerMachine;
 import com.astro.core.common.machine.multiblock.electric.ProcessingCoreMachine;
@@ -745,17 +745,23 @@ public class AGEMultiMachines {
             .tooltips(Component.translatable("astrogreg.machine.aggregate_mill.tooltip"),
                     Component.translatable("astrogreg.machine.aggregate_rounds.tooltip"))
             .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle(" FFF      ", " III      ", " SSS      ", "  I       ", "          ", "          ", "          ")
-                    .aisle("FIIISSSSSS", "I   XHHHHX", "S P SSSSSS", " III      ", " SSS      ", "  X       ", "  X       ")
-                    .aisle("FIIISSSSSS", "I P GGGGGO", "SPPPSAAAAS", "II II     ", " S S      ", " X X      ", " X X      ")
-                    .aisle("FIIISSSSSS", "I   RHHHHX", "S P SSSSSS", " III      ", " SSS      ", "  X       ", "  X       ")
-                    .aisle(" FFF      ", " I@I      ", " SSS      ", "  I       ", "          ", "          ", "          ")
+                    .aisle(" FFF      ", " III      ", " SSS      ", "  I       ", "          ", "          ",
+                            "          ")
+                    .aisle("FIIISSSSSS", "I   XHHHHX", "S P SSSSSS", " III      ", " SSS      ", "  X       ",
+                            "  X       ")
+                    .aisle("FIIISSSSSS", "I P GGGGGO", "SPPPSAAAAS", "II II     ", " S S      ", " X X      ",
+                            " X X      ")
+                    .aisle("FIIISSSSSS", "I   RHHHHX", "S P SSSSSS", " III      ", " SSS      ", "  X       ",
+                            "  X       ")
+                    .aisle(" FFF      ", " I@I      ", " SSS      ", "  I       ", "          ", "          ",
+                            "          ")
                     .where("@", controller(blocks(definition.get())))
                     .where("F", blocks(FIREBOX_STEEL.get()))
                     .where("I", blocks(CASING_INVAR_HEATPROOF.get()).setMinGlobalLimited(16)
                             .or(abilities(IMPORT_FLUIDS).setPreviewCount(1).setMaxGlobalLimited(2))
                             .or(abilities(IMPORT_ITEMS).setPreviewCount(1).setMaxGlobalLimited(2))
-                            .or(abilities(INPUT_ENERGY).setPreviewCount(1).setMinGlobalLimited(1).setMaxGlobalLimited(2)))
+                            .or(abilities(INPUT_ENERGY).setPreviewCount(1).setMinGlobalLimited(1)
+                                    .setMaxGlobalLimited(2)))
                     .where("X", blocks(CASING_INVAR_HEATPROOF.get()))
                     .where("H", blocks(CASING_TEMPERED_GLASS.get()))
                     .where("O", abilities(EXPORT_ITEMS))
@@ -767,11 +773,16 @@ public class AGEMultiMachines {
                     .where(" ", any())
                     .build())
             .shapeInfos(definition -> List.of(MultiblockShapeInfo.builder()
-                    .aisle("      FFF ", "      I@I ", "      SSS ", "       I  ", "          ", "          ", "          ")
-                    .aisle("SSSSSSIIIF", "XHHHHR   I", "SSSSSS P S", "      III ", "      SSS ", "       X  ", "       X  ")
-                    .aisle("SSSSSSIIIF", "OGGGGG P I", "SAAAASPPPS", "     II II", "      S S ", "      X X ", "      X X ")
-                    .aisle("SSSSSSIIIF", "XHHHHX   I", "SSSSSS P S", "      III ", "      SSS ", "       X  ", "       X  ")
-                    .aisle("      FFF ", "      ELB ", "      SSS ", "       I  ", "          ", "          ", "          ")
+                    .aisle("      FFF ", "      I@I ", "      SSS ", "       I  ", "          ", "          ",
+                            "          ")
+                    .aisle("SSSSSSIIIF", "XHHHHR   I", "SSSSSS P S", "      III ", "      SSS ", "       X  ",
+                            "       X  ")
+                    .aisle("SSSSSSIIIF", "OGGGGG P I", "SAAAASPPPS", "     II II", "      S S ", "      X X ",
+                            "      X X ")
+                    .aisle("SSSSSSIIIF", "XHHHHX   I", "SSSSSS P S", "      III ", "      SSS ", "       X  ",
+                            "       X  ")
+                    .aisle("      FFF ", "      ELB ", "      SSS ", "       I  ", "          ", "          ",
+                            "          ")
                     .where('@', definition, Direction.NORTH)
                     .where('O', GTMachines.ITEM_EXPORT_BUS[GTValues.LV], Direction.WEST)
                     .where('R', ROUNDS_HATCH, Direction.NORTH)
@@ -1898,19 +1909,27 @@ public class AGEMultiMachines {
                     Component.translatable("astrogreg.machine.aggregate_rounds.tooltip"),
                     Component.translatable("gtceu.multiblock.parallelizable.tooltip"))
             .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle("  FFF        ", "  III        ", "  III        ", "  III        ", "   I         ", "             ", "             ", "             ", "             ", "             ")
-                    .aisle(" FSSSF       ", " S   S       ", " I P I       ", " S   S       ", "  III        ", "  III        ", "   I         ", "             ", "             ", "             ")
-                    .aisle("FSSSSSF     A", "S     SSSSSSS", "I  P  IXHHHXX", "S     SSSSSSS", " II II       ", " II II       ", "  III        ", "  ISI        ", "   S         ", "   S         ")
-                    .aisle("FSSSSSF      ", "S  P  SSHHHSS", "IPPPPPGGGGGGO", "S  P  SSHHHSS", "SI   IS      ", " I   I       ", " II II       ", "  S S        ", "  S S        ", "  S S        ")
-                    .aisle("FSSSSSF     A", "S     SSSSSSS", "I  P  RXHHHXX", "S     SSSSSSS", " II II       ", " II II       ", "  III        ", "  ISI        ", "   S         ", "   S         ")
-                    .aisle(" FSSSF       ", " S   S       ", " I P I       ", " S   S       ", "  III        ", "  III        ", "   I         ", "             ", "             ", "             ")
-                    .aisle("  FFF        ", "  I@I        ", "  III        ", "  III        ", "   I         ", "             ", "             ", "             ", "             ", "             ")
+                    .aisle("  FFF        ", "  III        ", "  III        ", "  III        ", "   I         ",
+                            "             ", "             ", "             ", "             ", "             ")
+                    .aisle(" FSSSF       ", " S   S       ", " I P I       ", " S   S       ", "  III        ",
+                            "  III        ", "   I         ", "             ", "             ", "             ")
+                    .aisle("FSSSSSF     A", "S     SSSSSSS", "I  P  IXHHHXX", "S     SSSSSSS", " II II       ",
+                            " II II       ", "  III        ", "  ISI        ", "   S         ", "   S         ")
+                    .aisle("FSSSSSF      ", "S  P  SSHHHSS", "IPPPPPGGGGGGO", "S  P  SSHHHSS", "SI   IS      ",
+                            " I   I       ", " II II       ", "  S S        ", "  S S        ", "  S S        ")
+                    .aisle("FSSSSSF     A", "S     SSSSSSS", "I  P  RXHHHXX", "S     SSSSSSS", " II II       ",
+                            " II II       ", "  III        ", "  ISI        ", "   S         ", "   S         ")
+                    .aisle(" FSSSF       ", " S   S       ", " I P I       ", " S   S       ", "  III        ",
+                            "  III        ", "   I         ", "             ", "             ", "             ")
+                    .aisle("  FFF        ", "  I@I        ", "  III        ", "  III        ", "   I         ",
+                            "             ", "             ", "             ", "             ", "             ")
                     .where("@", controller(blocks(definition.get())))
                     .where("F", blocks(FIREBOX_TUNGSTENSTEEL.get()))
                     .where("I", blocks(CASING_HIGH_TEMPERATURE_SMELTING.get()).setMinGlobalLimited(16)
                             .or(abilities(IMPORT_FLUIDS).setPreviewCount(1).setMaxGlobalLimited(2))
                             .or(abilities(IMPORT_ITEMS).setPreviewCount(1).setMaxGlobalLimited(2))
-                            .or(abilities(INPUT_ENERGY).setPreviewCount(1).setMinGlobalLimited(1).setMaxGlobalLimited(2))
+                            .or(abilities(INPUT_ENERGY).setPreviewCount(1).setMinGlobalLimited(1)
+                                    .setMaxGlobalLimited(2))
                             .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1).setPreviewCount(1)))
                     .where("X", blocks(CASING_HIGH_TEMPERATURE_SMELTING.get()))
                     .where("H", blocks(CASING_LAMINATED_GLASS.get()))
@@ -1923,13 +1942,20 @@ public class AGEMultiMachines {
                     .where(" ", any())
                     .build())
             .shapeInfos(definition -> List.of(MultiblockShapeInfo.builder()
-                    .aisle("        FFF  ", "        I@I  ", "        III  ", "        III  ", "         I   ", "             ", "             ", "             ", "             ", "             ")
-                    .aisle("       FSSSF ", "       S   S ", "       I P I ", "       S   S ", "        III  ", "        III  ", "         I   ", "             ", "             ", "             ")
-                    .aisle("A     FSSSSSF", "SSSSSSS     S", "XXHHHXR  P  I", "SSSSSSS     S", "       II II ", "       II II ", "        III  ", "        ISI  ", "         S   ", "         S   ")
-                    .aisle("      FSSSSSF", "SSHHHSS  P  S", "OGGGGGGPPPPPI", "SSHHHSS  P  S", "      SI   IS", "       I   I ", "       II II ", "        S S  ", "        S S  ", "        S S  ")
-                    .aisle("A     FSSSSSF", "SSSSSSS     S", "XXHHHXI  P  I", "SSSSSSS     S", "       II II ", "       II II ", "        III  ", "        ISI  ", "         S   ", "         S   ")
-                    .aisle("       FSSSF ", "       S   S ", "       I P I ", "       S   S ", "        III  ", "        III  ", "         I   ", "             ", "             ", "             ")
-                    .aisle("        FFF  ", "        ELB  ", "        III  ", "        III  ", "         I   ", "             ", "             ", "             ", "             ", "             ")
+                    .aisle("        FFF  ", "        I@I  ", "        III  ", "        III  ", "         I   ",
+                            "             ", "             ", "             ", "             ", "             ")
+                    .aisle("       FSSSF ", "       S   S ", "       I P I ", "       S   S ", "        III  ",
+                            "        III  ", "         I   ", "             ", "             ", "             ")
+                    .aisle("A     FSSSSSF", "SSSSSSS     S", "XXHHHXR  P  I", "SSSSSSS     S", "       II II ",
+                            "       II II ", "        III  ", "        ISI  ", "         S   ", "         S   ")
+                    .aisle("      FSSSSSF", "SSHHHSS  P  S", "OGGGGGGPPPPPI", "SSHHHSS  P  S", "      SI   IS",
+                            "       I   I ", "       II II ", "        S S  ", "        S S  ", "        S S  ")
+                    .aisle("A     FSSSSSF", "SSSSSSS     S", "XXHHHXI  P  I", "SSSSSSS     S", "       II II ",
+                            "       II II ", "        III  ", "        ISI  ", "         S   ", "         S   ")
+                    .aisle("       FSSSF ", "       S   S ", "       I P I ", "       S   S ", "        III  ",
+                            "        III  ", "         I   ", "             ", "             ", "             ")
+                    .aisle("        FFF  ", "        ELB  ", "        III  ", "        III  ", "         I   ",
+                            "             ", "             ", "             ", "             ", "             ")
                     .where('@', definition, Direction.NORTH)
                     .where('O', GTMachines.ITEM_EXPORT_BUS[GTValues.LV], Direction.WEST)
                     .where('R', ROUNDS_HATCH, Direction.NORTH)
@@ -1943,7 +1969,8 @@ public class AGEMultiMachines {
                     .where('S', CASING_TUNGSTENSTEEL_ROBUST.get())
                     .where('P', CASING_TUNGSTENSTEEL_PIPE.get())
                     .where('G', CASING_TUNGSTENSTEEL_GEARBOX.get())
-                    .where('A', GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.frameGt, GTMaterials.TungstenSteel).get())
+                    .where('A',
+                            GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.frameGt, GTMaterials.TungstenSteel).get())
                     .where(' ', Blocks.AIR.defaultBlockState())
                     .build()))
             .model(createWorkableCasingMachineModel(

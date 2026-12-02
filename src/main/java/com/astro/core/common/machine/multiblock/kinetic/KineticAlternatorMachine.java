@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
+import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 
@@ -28,6 +29,7 @@ import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 
+import com.astro.core.common.data.machine.MachineSoundHelper;
 import com.astro.core.common.machine.part.KineticInputHatch;
 
 import java.util.List;
@@ -47,6 +49,8 @@ public class KineticAlternatorMachine extends WorkableMultiblockMachine implemen
     public static final float SU_PER_PARALLEL = KineticInputHatch.SU_PER_PARALLEL;
     public static final float REQUIRED_RPM = KineticInputHatch.REQUIRED_RPM;
 
+    private final MachineSoundHelper soundHelper = new MachineSoundHelper(GTSoundEntries.MOTOR);
+
     @Persisted
     protected int targetParallel = MAX_PARALLELS;
 
@@ -58,6 +62,12 @@ public class KineticAlternatorMachine extends WorkableMultiblockMachine implemen
     @Override
     public ManagedFieldHolder getFieldHolder() {
         return MANAGED_FIELD_HOLDER;
+    }
+
+    @Override
+    public void clientTick() {
+        super.clientTick();
+        soundHelper.update(this);
     }
 
     @Override

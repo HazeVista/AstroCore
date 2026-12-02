@@ -1,12 +1,12 @@
 package com.astro.core.common.data.machine;
 
-import com.astro.core.common.data.machine.conditions.RoundsCondition;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 
 import com.astro.core.common.data.machine.conditions.OxygenatedCondition;
 import com.astro.core.common.data.machine.conditions.PlanetaryResearchCondition;
+import com.astro.core.common.data.machine.conditions.RoundsCondition;
 import com.mojang.serialization.Codec;
 
 public final class AstroRecipeConditions {

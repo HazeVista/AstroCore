@@ -11,8 +11,8 @@ import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.feature.IMachineLife;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.TieredPartMachine;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableItemStackHandler;
-
 import com.gregtechceu.gtceu.config.ConfigHolder;
+
 import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
 import com.lowdragmc.lowdraglib.gui.texture.ItemStackTexture;
 import com.lowdragmc.lowdraglib.gui.widget.ImageWidget;
@@ -32,9 +32,9 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.loading.FMLEnvironment;
+
 import org.jetbrains.annotations.Nullable;
 
 import java.text.DecimalFormat;
@@ -155,8 +155,8 @@ public class RoundsHatch extends TieredPartMachine implements IMachineLife {
                 .withStyle(ChatFormatting.YELLOW));
         for (Map.Entry<Material, Float> e : CONSUMPTION.entrySet()) {
             chances.add(Component.translatable("astrogreg.rounds_hatch.help.entry",
-                            e.getKey().getLocalizedName(),
-                            Component.literal(fmt.format(e.getValue() * 100.0) + "%").withStyle(ChatFormatting.WHITE))
+                    e.getKey().getLocalizedName(),
+                    Component.literal(fmt.format(e.getValue() * 100.0) + "%").withStyle(ChatFormatting.WHITE))
                     .withStyle(ChatFormatting.GRAY));
         }
 

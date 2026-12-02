@@ -85,8 +85,7 @@ public class KineticParallelMultiblockMachine extends WorkableMultiblockMachine 
         return MANAGED_FIELD_HOLDER;
     }
 
-    // ======== Kinetic Input ========
-
+    // Kinetic Input
     public float getAvailableSU() {
         for (var part : getParts()) {
             if (part instanceof KineticInputHatch hatch) {
@@ -102,8 +101,7 @@ public class KineticParallelMultiblockMachine extends WorkableMultiblockMachine 
         return Math.max(0, Math.min(targetParallel, parallels));
     }
 
-    // ======== Recipe Modifier ========
-
+    // Recipe Modifier
     @Override
     public void onStructureFormed() {
         super.onStructureFormed();
@@ -143,7 +141,7 @@ public class KineticParallelMultiblockMachine extends WorkableMultiblockMachine 
                 .build();
     }
 
-    // ======== GUI ========
+    // GUI
 
     private static int clampParallel(int v) {
         return Math.min(MAX_PARALLELS, Math.max(1, v));

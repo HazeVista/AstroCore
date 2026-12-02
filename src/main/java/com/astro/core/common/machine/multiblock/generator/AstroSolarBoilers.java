@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.utils.GTUtil;
 
@@ -26,6 +27,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
 import com.astro.core.common.data.configs.AstroConfigs;
+import com.astro.core.common.data.machine.MachineSoundHelper;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
@@ -45,6 +47,8 @@ public class AstroSolarBoilers extends WorkableMultiblockMachine implements IDis
     private static final int MAX_B_DIST = 33;
     private static final int MAX_TEMP = 1000;
     private static final int EXPLOSION_THRESHOLD = 600;
+
+    private final MachineSoundHelper soundHelper = new MachineSoundHelper(GTSoundEntries.BOILER);
 
     @Persisted
     private int lDist, rDist, bDist;
@@ -68,6 +72,12 @@ public class AstroSolarBoilers extends WorkableMultiblockMachine implements IDis
     @Override
     public ManagedFieldHolder getFieldHolder() {
         return MANAGED_FIELD_HOLDER;
+    }
+
+    @Override
+    public void clientTick() {
+        super.clientTick();
+        soundHelper.update(this);
     }
 
     @Persisted
@@ -156,12 +166,17 @@ public class AstroSolarBoilers extends WorkableMultiblockMachine implements IDis
                         recipeLogic.setStatus(RecipeLogic.Status.IDLE);
                         if (temperature >= cfg.boilingPoint) this.hasNoWater = true;
                     }
+                } else {
+                    lastSteamOutput = 0;
+                    recipeLogic.setStatus(RecipeLogic.Status.IDLE);
                 }
             } else {
                 lastSteamOutput = 0;
+                recipeLogic.setStatus(RecipeLogic.Status.IDLE);
             }
         } else {
             lastSteamOutput = 0;
+            recipeLogic.setStatus(RecipeLogic.Status.IDLE);
             if (temperature >= cfg.boilingPoint) {
                 this.hasNoWater = true;
             } else {

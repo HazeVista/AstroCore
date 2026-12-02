@@ -204,13 +204,16 @@ public class AstroLangHandler {
 
         provider.add("astrogreg.machine.aggregate_mill.tooltip", "Bulk Mineral Sorting");
         provider.add("astrogreg.machine.aggregate_plant.tooltip", "Industrial-Scale Mineral Comminuting");
-        provider.add("astrogreg.machine.aggregate_rounds.tooltip", "§7Utilizes metal rounds from a §r§fRounds Access Hatch§r§7 to refine bulk aggregate into its mineral components");
+        provider.add("astrogreg.machine.aggregate_rounds.tooltip",
+                "§7Utilizes metal rounds from a §r§fRounds Access Hatch§r§7 to refine bulk aggregate into its mineral components");
         provider.add("astrogreg.machine.rounds_hatch.tooltip.0", "Houses the rounds utilized by Aggregate Processing");
         provider.add("astrogreg.machine.rounds_hatch.tooltip.1", "Requires at least 16 Rounds of the same material");
         provider.add("astrogreg.rounds_hatch.help.header", "§eMetal Round Fatigue Chances:");
         provider.add("astrogreg.rounds_hatch.help.entry", "%s: %s");
-        provider.add("astrogreg.rounds_hatch.help.rule.0", "§8Needs at least 16 rounds of the same material to fulfill the recipe requirements.");
-        provider.add("astrogreg.rounds_hatch.help.rule.1", "§8Higher tiers of materials have a lower chance to get worn down and will need replaced less often.");
+        provider.add("astrogreg.rounds_hatch.help.rule.0",
+                "§8Needs at least 16 rounds of the same material to fulfill the recipe requirements.");
+        provider.add("astrogreg.rounds_hatch.help.rule.1",
+                "§8Higher tiers of materials have a lower chance to get worn down and will need replaced less often.");
         provider.add("astrogreg.rounds_hatch.fail", "§7Insufficient Rounds in Rounds Access Hatch§r");
         provider.add("astrogreg.recipe_condition.rounds.requires", "Insufficient Rounds in Rounds Access Hatch");
         provider.add("astrogreg.machine.rounds_status.missing", "§5Metal Rounds:§r Insufficient rounds");
