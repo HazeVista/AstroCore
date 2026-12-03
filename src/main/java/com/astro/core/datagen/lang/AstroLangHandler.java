@@ -216,7 +216,7 @@ public class AstroLangHandler {
                 "§8Higher tiers of materials have a lower chance to get worn down and will need replaced less often.");
         provider.add("astrogreg.rounds_hatch.fail", "§7Insufficient Rounds in Rounds Access Hatch§r");
         provider.add("astrogreg.recipe_condition.rounds.requires", "Insufficient Rounds in Rounds Access Hatch");
-        provider.add("astrogreg.machine.rounds_status.missing", "§5Metal Rounds:§r Insufficient rounds");
+        provider.add("astrogreg.machine.rounds_status.missing", "§5Metal Rounds:§r Insufficient Rounds");
         provider.add("astrogreg.machine.rounds_status.unsupported", "§5Metal Rounds:§r %s cannot be used as Rounds");
         provider.add("astrogreg.machine.rounds_status.active", "§5Metal Rounds:§r %s - %s%% Fatigue");
         provider.add("config.jade.plugin_astrogreg.rounds_info", "Aggregate Processing Rounds Info");

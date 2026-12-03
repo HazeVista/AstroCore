@@ -747,11 +747,11 @@ public class AGEMultiMachines {
             .pattern(definition -> FactoryBlockPattern.start()
                     .aisle(" FFF      ", " III      ", " SSS      ", "  I       ", "          ", "          ",
                             "          ")
-                    .aisle("FIIISSSSSS", "I   XHHHHX", "S P SSSSSS", " III      ", " SSS      ", "  X       ",
+                    .aisle("FIIISSSSSS", "I   XHHHHO", "S P SSSSSS", " III      ", " SSS      ", "  X       ",
                             "  X       ")
                     .aisle("FIIISSSSSS", "I P GGGGGO", "SPPPSAAAAS", "II II     ", " S S      ", " X X      ",
                             " X X      ")
-                    .aisle("FIIISSSSSS", "I   RHHHHX", "S P SSSSSS", " III      ", " SSS      ", "  X       ",
+                    .aisle("FIIISSSSSS", "I   RHHHHO", "S P SSSSSS", " III      ", " SSS      ", "  X       ",
                             "  X       ")
                     .aisle(" FFF      ", " I@I      ", " SSS      ", "  I       ", "          ", "          ",
                             "          ")
@@ -764,7 +764,8 @@ public class AGEMultiMachines {
                                     .setMaxGlobalLimited(2)))
                     .where("X", blocks(CASING_INVAR_HEATPROOF.get()))
                     .where("H", blocks(CASING_TEMPERED_GLASS.get()))
-                    .where("O", abilities(EXPORT_ITEMS))
+                    .where("O", abilities(EXPORT_ITEMS).setMinGlobalLimited(1)
+                            .or(blocks(CASING_INVAR_HEATPROOF.get())))
                     .where("G", blocks(CASING_STEEL_GEARBOX.get()))
                     .where("R", abilities(AstroPartAbility.ROUNDS_INPUT))
                     .where("A", blocks(CASING_GRATE.get()))

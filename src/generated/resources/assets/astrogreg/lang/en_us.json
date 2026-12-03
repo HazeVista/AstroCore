@@ -110,7 +110,7 @@
   "astrogreg.machine.rounds_hatch.tooltip.0": "Houses the rounds utilized by Aggregate Processing",
   "astrogreg.machine.rounds_hatch.tooltip.1": "Requires at least 16 Rounds of the same material",
   "astrogreg.machine.rounds_status.active": "§5Metal Rounds:§r %s - %s%% Fatigue",
-  "astrogreg.machine.rounds_status.missing": "§5Metal Rounds:§r Insufficient rounds",
+  "astrogreg.machine.rounds_status.missing": "§5Metal Rounds:§r Insufficient Rounds",
   "astrogreg.machine.rounds_status.unsupported": "§5Metal Rounds:§r %s cannot be used as Rounds",
   "astrogreg.machine.solar_boiler_array.cell_quality": "Cell Quality: %sx",
   "astrogreg.machine.solar_boiler_array.danger_cool_first": "Wait for the array to cool first.",

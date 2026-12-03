@@ -58,8 +58,9 @@ public class AggregateProcessingMachine extends WorkableElectricMultiblockMachin
 
     @Override
     public void addDisplayText(List<Component> textList) {
+        int start = textList.size();
         super.addDisplayText(textList);
         var line = getRoundsStatusLine();
-        if (line != null) textList.add(line);
+        if (line != null) textList.add(start, line);
     }
 }
