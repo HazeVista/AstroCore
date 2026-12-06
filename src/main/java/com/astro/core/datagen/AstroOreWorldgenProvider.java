@@ -36,7 +36,7 @@ public class AstroOreWorldgenProvider implements DataProvider {
                         .ore("astrogreg:desh", 5, 30)
                         .ore("gtceu:sphalerite", 5, 25)
                         .ore("gtceu:nether_quartz", 8, 25)
-                        .ore("gtceu:cassiterite", 6, 20)
+                        .ore("gtceu:cassiterite", 8, 25)
                         .ore("gtceu:redstone", 5, 20)
                         .ore("gtceu:galena", 5, 20)
                         .ore("gtceu:sulfur", 10, 15)
