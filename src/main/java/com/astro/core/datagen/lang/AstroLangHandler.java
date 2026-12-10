@@ -14,8 +14,8 @@ public class AstroLangHandler {
         provider.add("gtceu.composter", "Composting");
         provider.add("gtceu.large_rock_crusher", "Large Rock Crusher");
         provider.add("gtceu.industrial_composter", "Industrial Composting");
-        provider.add("gtceu.primitive_fermentation_vat", "Primitive Fermtation Vat");
-        provider.add("gtceu.fermentation_vat", "Large Fermtation Vat");
+        provider.add("gtceu.primitive_fermentation_vat", "Primitive Fermentation Vat");
+        provider.add("gtceu.fermentation_vat", "Large Fermentation Vat");
         provider.add("gtceu.charcoal_kiln", "Charcoal Kiln");
         provider.add("gtceu.aggregate_processing", "Aggregate Processing");
 
