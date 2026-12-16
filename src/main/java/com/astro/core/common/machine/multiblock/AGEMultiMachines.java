@@ -449,17 +449,17 @@ public class AGEMultiMachines {
     public static final MultiblockMachineDefinition KINETIC_STEAM_ENGINE = REGISTRATE
             .multiblock("kinetic_steam_engine", KineticSteamEngineMachine::new)
             .langValue("Kinetic Steam Engine")
-            .rotationState(RotationState.ALL)
+            .rotationState(RotationState.NON_Y_AXIS)
+            .allowExtendedFacing(false)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
             .appearanceBlock(CASING_BRONZE_BRICKS)
-            .pattern(definition -> FactoryBlockPattern.start(LEFT, UP, FRONT)
-                    .aisle("FFF", "TOT", "GGG", " C ")
-                    .aisle("FFF", "TBT", "GPG", " C ").setRepeatable(1, 16)
-                    .aisle("FFF", "TIT", "GGG", " @ ")
+            .pattern(definition -> FactoryBlockPattern.start(RIGHT, BACK, UP)
+                    .aisle(" FFF ", "FFIFF", "FFFFF", "FFFFF", " FFF ")
+                    .aisle(" C@C ", "CGPGC", "C B C", "CG GC", " CCC ")
+                    .aisle("  C  ", " GPG ", "C B C", " G G ", "  C  ").setRepeatable(1, 15)
+                    .aisle("  C  ", "  C  ", "CCOCC", "  C  ", "  C  ")
                     .where('@', controller(blocks(definition.get())))
                     .where('F', blocks(FIREBOX_BRONZE.get()))
-                    .where('T', blocks(CASING_TEMPERED_GLASS.get())
-                            .or(blocks(CASING_BRONZE_BRICKS.get())))
                     .where('B', Predicates.blocks(CASING_BRONZE_GEARBOX.get())
                             .or(Predicates.blocks(CASING_STEEL_GEARBOX.get())))
                     .where('I', abilities(STEAM))
@@ -474,28 +474,51 @@ public class AGEMultiMachines {
             .shapeInfos(definition -> {
                 List<MultiblockShapeInfo> shapeInfos = new ArrayList<>();
 
-                for (int length = 1; length <= 16; length++) {
-                    MultiblockShapeInfo.ShapeInfoBuilder builder = MultiblockShapeInfo.builder()
-                            .where('@', definition, Direction.NORTH)
-                            .where('F', FIREBOX_BRONZE.getDefaultState())
-                            .where('T', CASING_TEMPERED_GLASS.getDefaultState())
-                            .where('B', CASING_BRONZE_GEARBOX.getDefaultState())
-                            .where('I', STEAM_HATCH, Direction.NORTH)
-                            .where('O', KINETIC_OUTPUT_HATCH, Direction.SOUTH)
-                            .where('G', STEAM_ENGINE_GRATING.getDefaultState())
-                            .where('C', CASING_BRONZE_BRICKS.getDefaultState())
-                            .where('P', CASING_BRONZE_PIPE.getDefaultState())
-                            .where(' ', Blocks.AIR.defaultBlockState());
+                MultiblockShapeInfo.ShapeInfoBuilder builder = MultiblockShapeInfo.builder()
+                        .where('@', definition, Direction.NORTH)
+                        .where('F', FIREBOX_BRONZE.getDefaultState())
+                        .where('B', CASING_BRONZE_GEARBOX.getDefaultState())
+                        .where('I', STEAM_HATCH, Direction.DOWN)
+                        .where('O', KINETIC_OUTPUT_HATCH, Direction.UP)
+                        .where('G', STEAM_ENGINE_GRATING.getDefaultState())
+                        .where('C', CASING_BRONZE_BRICKS.getDefaultState())
+                        .where('P', CASING_BRONZE_PIPE.getDefaultState())
+                        .where(' ', Blocks.AIR.defaultBlockState());
 
-                    builder.aisle("FFF", "TIT", "GGG", " @ ");
-                    builder.aisle("FFF", "TBT", "GPG", " C ");
+                List<String> aisle1 = new ArrayList<>(19);
+                aisle1.add(" FFF ");
+                aisle1.add(" C@C ");
+                aisle1.add("  C  ");
+                List<String> aisle2 = new ArrayList<>(19);
+                aisle2.add("FFIFF");
+                aisle2.add("CGPGC");
+                aisle2.add("  C  ");
+                List<String> aisle3 = new ArrayList<>(19);
+                aisle3.add("FFFFF");
+                aisle3.add("C B C");
+                aisle3.add("CCOCC");
+                List<String> aisle4 = new ArrayList<>(19);
+                aisle4.add("FFFFF");
+                aisle4.add("CG GC");
+                aisle4.add("  C  ");
+                List<String> aisle5 = new ArrayList<>(19);
+                aisle5.add(" FFF ");
+                aisle5.add(" CCC ");
+                aisle5.add("  C  ");
 
-                    for (int i = 0; i < length - 1; i++) {
-                        builder.aisle("FFF", "TBT", "GPG", " C ");
-                    }
-
-                    builder.aisle("FFF", "TOT", "GGG", " C ");
-                    shapeInfos.add(builder.build());
+                for (int i = 1; i <= 15; ++i) {
+                    aisle1.add(2, "  C  ");
+                    aisle2.add(2, " GPG ");
+                    aisle3.add(2, "C B C");
+                    aisle4.add(2, " G G ");
+                    aisle5.add(2, "  C  ");
+                    var copy = builder.shallowCopy()
+                            .aisle(aisle1.toArray(String[]::new))
+                            .aisle(aisle2.toArray(String[]::new))
+                            .aisle(aisle3.toArray(String[]::new))
+                            .aisle(aisle4.toArray(String[]::new))
+                            .aisle(aisle5.toArray(String[]::new));
+                    shapeInfos.add(copy.build());
                 }
 
                 return shapeInfos;

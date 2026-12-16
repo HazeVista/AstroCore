@@ -102,13 +102,12 @@ public class KineticSteamEngineMachine extends WorkableMultiblockMachine impleme
     private int calculateLayerCount() {
         BlockPos controllerPos = getHolder().getSelf().getBlockPos();
         Direction back = getFrontFacing().getOpposite();
-        BlockPos startPos = controllerPos.relative(back, 1).below(2);
+        BlockPos startPos = controllerPos.relative(back, 2);
 
         bronzeLayerCount = 0;
         steelLayerCount = 0;
-
         for (int i = 0; i <= MAX_LAYERS; i++) {
-            BlockPos checkPos = startPos.relative(back, i);
+            BlockPos checkPos = startPos.relative(Direction.UP, i);
             Block block = getLevel().getBlockState(checkPos).getBlock();
             if (block == CASING_BRONZE_GEARBOX.get()) {
                 bronzeLayerCount++;
