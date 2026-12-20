@@ -419,7 +419,7 @@ public class AstroBlocks {
                                                     .hasProperty(ResinwortBlock.AGE, 5)))
                                     .add(LootItem.lootTableItem(AstroItems.RESINWORT_POD.get())
                                             .apply(SetItemCountFunction.setCount(
-                                                    UniformGenerator.between(2, 4)))))
+                                                    UniformGenerator.between(1, 2)))))
                             .withPool(LootPool.lootPool()
                                     .when(LootItemBlockStatePropertyCondition
                                             .hasBlockStateProperties(block)

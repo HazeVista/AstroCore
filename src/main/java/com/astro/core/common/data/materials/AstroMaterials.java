@@ -171,6 +171,7 @@ public class AstroMaterials {
                 .ore()
                 .liquid(1650)
                 .element(AstroElements.DE).formula("De")
+                .flags(MORTAR_GRINDABLE)
                 .color(0xD68D4D).secondaryColor(0xba5143).iconSet(DULL)
                 .buildAndRegister();
 
